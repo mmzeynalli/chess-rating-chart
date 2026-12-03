@@ -49,6 +49,18 @@ Code structure is inspired by [gautamkrishnar](https://github.com/gautamkrishnar
 6. Go to [here](https://github.com/settings/tokens) and generate token with `repo` access. Put the generated token to repository's secret under `GH_TOKEN`.
 7. Wait for it to run automatically, or you can also trigger it manually to see the result instantly.
 
+## How the chart is generated
+
+The action fetches your last N games, extracts the rating after each game, sorts the ratings **oldest → newest**, and renders an ASCII line chart with `asciichartpy`.
+
+### Why the ordering matters
+Incorrect order previously caused **extra blank lines / padding at the bottom** of the chart (see issue #1).  
+The fix ensures every provider returns ratings in chronological order (oldest first), eliminating the artifact.
+
+### Providers
+- **Chess.com** – uses the official `chessdotcom` Python client  
+- **Lichess** – uses the official `python-lichess` library
+
 ## Extra arguments
 
 So, you can pass multiple arguments to the `with` key:
